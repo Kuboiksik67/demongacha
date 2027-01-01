@@ -1,0 +1,11 @@
+name: Liczby poziomów
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/liczby.py]
+jobs:
+  liczby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/liczby.py
