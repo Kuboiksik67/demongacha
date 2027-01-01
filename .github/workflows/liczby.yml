@@ -1,11 +1,23 @@
 name: Liczby poziomów
 on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     paths: [scripts/liczby.py]
+permissions:
+  contents: write
 jobs:
   liczby:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/liczby.py
+      - run: |
+          git add data/liczby.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Liczby poziomów"
+          git pull --rebase
+          git push

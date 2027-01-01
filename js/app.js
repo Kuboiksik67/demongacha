@@ -144,3 +144,22 @@ pokaz();
 
 // przy wejściu na stronę sam odświeża statystyki zapisanego nicku (jeśli przeglądarka na to pozwoli)
 if (S.nick) pobierzProfil(S.nick).then(staty => { S.staty = staty; pokaz(); }).catch(() => {});
+
+// ile poziomów jest w grze: bot zapisuje to w repo, strona czyta co 15 minut
+async function wczytajLiczby() {
+  for (const url of ["https://raw.githubusercontent.com/Kuboiksik67/demongacha/main/data/liczby.json", "data/liczby.json"]) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const { extremeDemon, ...reszta } = await res.json(); // extreme liczymy z AREDL
+      Object.assign(CONFIG.maks, reszta);
+      if (document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") pokaz();
+      return;
+    } catch {}
+  }
+}
+wczytajLiczby();
+setInterval(() => {
+  wczytajLiczby();
+  if (S.nick) pobierzProfil(S.nick).then(staty => { S.staty = staty; zapisz(); }).catch(() => {});
+}, 15 * 60 * 1000);
