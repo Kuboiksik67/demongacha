@@ -27,3 +27,44 @@ button.go{background:var(--a);color:#14102b;border:0}
 .arena{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}
 footer{text-align:center;color:var(--dim);font-size:12px;padding:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== wygląd 2.0 ===== */
+body{font-family:Manrope,system-ui,sans-serif}
+h1,h2,.logo,.karta b,.paczka b,.arena>b{font-family:'Russo One',Impact,sans-serif;font-weight:400}
+.tlo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(#ffffff07 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/48px 48px}
+.tlo i{position:absolute;bottom:-80px;width:36px;height:36px;border:2px solid #7b5cff66;border-radius:8px;animation:lot 18s linear infinite}
+.tlo i:nth-child(1){left:5%}.tlo i:nth-child(2){left:18%;animation-delay:-7s;width:18px;height:18px;border-color:#ff4d8d66}
+.tlo i:nth-child(3){left:31%;animation-delay:-12s;animation-duration:25s}.tlo i:nth-child(4){left:46%;animation-delay:-3s;width:60px;height:60px}
+.tlo i:nth-child(5){left:59%;animation-delay:-15s;border-color:#ffd23f55}.tlo i:nth-child(6){left:72%;animation-delay:-9s;width:22px;height:22px}
+.tlo i:nth-child(7){left:84%;animation-delay:-5s;animation-duration:23s;border-color:#3fa9ff66}.tlo i:nth-child(8){left:93%;animation-delay:-14s}
+@keyframes lot{to{transform:translateY(-120vh) rotate(360deg)}}
+.logo{font-size:30px;text-shadow:0 0 18px #7b5cff}.logo span{text-shadow:0 0 18px #ff4d8d}
+nav{justify-content:center;position:sticky;top:0;z-index:5;padding:10px 20px;background:#0d0a1fd9;backdrop-filter:blur(10px)}
+@media(max-width:520px){nav{justify-content:flex-start}}
+main h1,main>.rzad{text-align:center;justify-content:center}
+.box{background:linear-gradient(160deg,#1f1944,#141030);box-shadow:0 8px 24px #0006}.srodek{justify-content:center;text-align:center}
+button{transition:transform .15s}button:hover:not(:disabled){transform:translateY(-2px)}
+button.go{background:linear-gradient(90deg,#ffd23f,#ff7a59);box-shadow:0 4px 18px #ff9a3f66}
+.scena{display:grid;place-items:center;padding:22px 0 8px}
+.paczka{position:relative;overflow:hidden;width:170px;height:230px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(150deg,#7b2ff7,#f72f8e 60%,#ffb020);border:3px solid #ffffff55;box-shadow:0 14px 45px #b43cff88;animation:unos 3s ease-in-out infinite alternate}
+.paczka.platformery{background:linear-gradient(150deg,#0b3d91,#1fc8db 60%,#b8f7ff)}
+.paczka b{font-size:64px;text-shadow:4px 4px 0 #0006}.paczka small{font-weight:800;letter-spacing:2px}
+.paczka i,.r2::after,.r3::after,.r4::after,.r5::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-120%);animation:blysk 3.2s infinite;pointer-events:none}
+@keyframes blysk{45%,100%{transform:translateX(120%)}}
+@keyframes unos{to{transform:translateY(-10px)}}
+.paczka.trzesie{animation:trzes .18s linear infinite;filter:brightness(1.4)}
+@keyframes trzes{25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.1)}}
+.karta{overflow:hidden;min-height:250px;transition:transform .2s}.karta:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.gora{display:flex;justify-content:space-between;font-weight:800;text-transform:uppercase}.gora small:first-child{color:var(--r)}
+.karta .ikona span{display:grid;place-items:center;width:90px;height:100px;font-size:46px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle,#fff3,var(--e,var(--r)) 120%)}
+.el-fire{--e:#ff6a00}.el-ice{--e:#7fe7ff}.el-poison{--e:#7dff4d}.el-shadow{--e:#6a4c93}.el-lava{--e:#ff3b1f}
+.el-earth{--e:#b08050}.el-blood{--e:#c1002b}.el-metal{--e:#b8c4d0}.el-light{--e:#fff29a}.el-soul{--e:#9ff5e0}
+.obrot{position:relative;perspective:900px}
+.obrot>.karta{height:100%;animation:odkryj .6s both;animation-delay:calc(var(--i)*.35s)}
+.tyl{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;border:3px solid #ffffff44;background:repeating-linear-gradient(45deg,#3b2280 0 14px,#2a1860 14px 28px);font:46px 'Russo One',Impact,sans-serif;animation:zakryj .6s both;animation-delay:calc(var(--i)*.35s);pointer-events:none}
+@keyframes odkryj{0%,50%{transform:rotateY(90deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes zakryj{50%{transform:rotateY(90deg);opacity:1}51%,100%{transform:rotateY(90deg);opacity:0}}
+.bar{height:12px}.bar i{background:linear-gradient(90deg,#4dd87a,#b6ff6a);transition:width .3s}
+.arena>b{font-size:34px;color:#ff4d8d;text-shadow:0 0 20px #ff4d8d}
+@media(prefers-reduced-motion:reduce){.tyl,.paczka i,.karta::after{display:none}}
+.grid.wynik{grid-template-columns:repeat(auto-fit,minmax(160px,210px));justify-content:center}

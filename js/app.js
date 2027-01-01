@@ -27,9 +27,10 @@ const WIDOKI = {
   paczki() {
     const pusta = !PULA[typ].length;
     return `<h1>Otwórz paczkę</h1>${zwroty ? `<p class="box">Usunięte z listy karty: ${zwroty}. Oddaliśmy walutę.</p>` : ""}${przelacznik()}
-      <div class="box rzad"><button class="go" id="otworz" ${pusta || S[waluta()] < CONFIG.paczka.cena ? "disabled" : ""}>Otwórz ${CONFIG.paczka.kart} karty za ${CONFIG.paczka.cena} ${ikona(waluta())}</button>
+      <div class="scena"><div class="paczka ${typ}"><i></i><b>DG</b><small>${typ === "klasyczne" ? "KLASYCZNE" : "PLATFORMERY"}</small></div></div>
+      <div class="box rzad srodek"><button class="go" id="otworz" ${pusta || S[waluta()] < CONFIG.paczka.cena ? "disabled" : ""}>Otwórz ${CONFIG.paczka.kart} karty za ${CONFIG.paczka.cena} ${ikona(waluta())}</button>
       <span class="dim">${pusta ? "Brak poziomów w tej kategorii." : CONFIG.rzadkosci.map(r => `${r.nazwa} ${(r.szansa * 100).toFixed(1)}%`).join(" · ")}</span></div>
-      <div class="grid">${ostatnie.map(id => htmlKarty(karta(id), "", "nowa")).join("")}</div>`;
+      <div class="grid wynik">${ostatnie.map((id, i) => `<div class="obrot" style="--i:${i}">${htmlKarty(karta(id))}<div class="tyl">DG</div></div>`).join("")}</div>`;
   },
   kolekcja() {
     const m = mojeKarty();
@@ -86,6 +87,11 @@ app.addEventListener("click", async e => {
   const d = b.dataset;
   if (d.typ) { typ = d.typ; ostatnie = []; wybrane = []; }
   else if (b.id === "otworz") {
+    b.disabled = true; // chwila napięcia przed otwarciem
+    const p = app.querySelector(".paczka"), przed = typ;
+    p.classList.add("trzesie");
+    await new Promise(r => setTimeout(r, 900));
+    if (!p.isConnected || typ !== przed) return; // gracz przeszedł gdzie indziej
     S[waluta()] -= CONFIG.paczka.cena;
     ostatnie = Array.from({ length: CONFIG.paczka.kart }, () => losuj(typ));
     ostatnie.forEach(id => { S.karty[id] = (S.karty[id] || 0) + 1; if (karta(id).r <= 3) licz("rzadkie"); });

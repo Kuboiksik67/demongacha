@@ -41,7 +41,7 @@ function losuj(typ) {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function htmlKarty(k, extra = "", klasa = "") {
   const e = ELEMENTY[k.el];
-  return `<div class="karta ${k.rz.klasa} ${klasa}"><small>${k.rz.nazwa} · #${k.p}</small>
-    <div class="ikona">${e ? e[0] : k.typ === "platformery" ? "🌙" : "😈"}</div><b>${esc(k.n)}</b>
+  return `<div class="karta ${k.rz.klasa} ${k.el ? "el-" + k.el : ""} ${klasa}"><div class="gora"><small>${k.rz.nazwa}</small><small>#${k.p}</small></div>
+    <div class="ikona"><span>${e ? e[0] : k.typ === "platformery" ? "🌙" : "😈"}</span></div><b>${esc(k.n)}</b>
     ${e ? `<small><b>${e[1]}:</b> ${e[2]}</small>` : ""}<small>❤️ ${k.hp} · ⚔️ ${k.atk}</small>${extra}</div>`;
 }
