@@ -4,18 +4,25 @@ window.CONFIG = {
   start: { gwiazdki: 500, moonsy: 300 },
   paczka: { cena: 100, kart: 3 },
   szansaNaElement: 0.08,
-  // od najrzadszej: do którego miejsca na liście i jaka szansa wylosowania
+  // trudności od najłatwiejszej: szansa wylosowania i cena sprzedaży duplikatu
   rzadkosci: [
-    { nazwa: "Mityczna",   doMiejsca: 10,       szansa: 0.003, klasa: "r5", sprzedaz: 500 },
-    { nazwa: "Legendarna", doMiejsca: 75,       szansa: 0.017, klasa: "r4", sprzedaz: 150 },
-    { nazwa: "Epicka",     doMiejsca: 250,      szansa: 0.07,  klasa: "r3", sprzedaz: 60 },
-    { nazwa: "Rzadka",     doMiejsca: 600,      szansa: 0.15,  klasa: "r2", sprzedaz: 25 },
-    { nazwa: "Niezwykła",  doMiejsca: 1100,     szansa: 0.25,  klasa: "r1", sprzedaz: 12 },
-    { nazwa: "Zwykła",     doMiejsca: Infinity, szansa: 0.51,  klasa: "r0", sprzedaz: 6 },
+    { nazwa: "Auto", szansa: 0.17, sprzedaz: 3, klasa: "d0" },
+    { nazwa: "Easy", szansa: 0.16, sprzedaz: 4, klasa: "d1" },
+    { nazwa: "Normal", szansa: 0.15, sprzedaz: 5, klasa: "d2" },
+    { nazwa: "Hard", szansa: 0.14, sprzedaz: 8, klasa: "d3" },
+    { nazwa: "Harder", szansa: 0.12, sprzedaz: 12, klasa: "d4" },
+    { nazwa: "Insane", szansa: 0.1, sprzedaz: 18, klasa: "d5" },
+    { nazwa: "Easy Demon", szansa: 0.07, sprzedaz: 30, klasa: "d6" },
+    { nazwa: "Medium Demon", szansa: 0.045, sprzedaz: 50, klasa: "d7" },
+    { nazwa: "Hard Demon", szansa: 0.025, sprzedaz: 80, klasa: "d8" },
+    { nazwa: "Insane Demon", szansa: 0.015, sprzedaz: 150, klasa: "d9" },
+    { nazwa: "Extreme Demon", szansa: 0.005, sprzedaz: 400, klasa: "d10" },
   ],
   // progi questów za statystyki z konta GD
   progi: [1, 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000],
-  // "peak" = maksimum w grze. Wpisz aktualne liczby, null = bez limitu.
-  maks: { auto: null, easy: null, normal: 1923, hard: null, harder: null, insane: null,
-          easyDemon: null, mediumDemon: null, hardDemon: null, insaneDemon: null, extremeDemon: null },
+  // ile poziomów danej trudności jest w grze (to też "peak" questów). null = jeszcze nie wpisane.
+  // extremeDemon liczy się sam z listy AREDL.
+  maks: { auto: null, easy: null, normal: null, hard: null, harder: null, insane: null,
+          easyDemon: null, mediumDemon: null, hardDemon: null, insaneDemon: null,
+          extremeDemon: window.POZIOMY.klasyczne.length },
 };

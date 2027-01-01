@@ -19,7 +19,7 @@ const ZAKLADKI = { paczki: "Paczki", kolekcja: "Kolekcja", walka: "Walka", quest
 let typ = "klasyczne", ostatnie = [], walka = null, wybrane = [];
 const waluta = () => typ === "klasyczne" ? "gwiazdki" : "moonsy";
 const ikona = w => w === "gwiazdki" ? "⭐" : "🌙";
-const mojeKarty = () => Object.keys(S.karty).map(karta).filter(k => k && k.typ === typ).sort((a, b) => a.p - b.p);
+const mojeKarty = () => Object.keys(S.karty).map(karta).filter(k => k && k.typ === typ).sort((a, b) => b.r - a.r || (a.p || 0) - (b.p || 0));
 const przelacznik = () => `<div class="rzad">${["klasyczne", "platformery"].map(t =>
   `<button data-typ="${t}" class="${t === typ ? "go" : ""}">${t === "klasyczne" ? "⭐ Klasyczne" : "🌙 Platformery"}</button>`).join("")}</div>`;
 
@@ -29,7 +29,7 @@ const WIDOKI = {
     return `<h1>Otwórz paczkę</h1>${zwroty ? `<p class="box">Usunięte z listy karty: ${zwroty}. Oddaliśmy walutę.</p>` : ""}${przelacznik()}
       <div class="scena"><div class="paczka ${typ}"><i></i><b>DG</b><small>${typ === "klasyczne" ? "KLASYCZNE" : "PLATFORMERY"}</small></div></div>
       <div class="box rzad srodek"><button class="go" id="otworz" ${pusta || S[waluta()] < CONFIG.paczka.cena ? "disabled" : ""}>Otwórz ${CONFIG.paczka.kart} karty za ${CONFIG.paczka.cena} ${ikona(waluta())}</button>
-      <span class="dim">${pusta ? "Brak poziomów w tej kategorii." : CONFIG.rzadkosci.map(r => `${r.nazwa} ${(r.szansa * 100).toFixed(1)}%`).join(" · ")}</span></div>
+      <span class="dim">${pusta ? "Brak poziomów w tej kategorii." : CONFIG.rzadkosci.map((t, r) => PULA[typ].some(l => l.r === r) ? t.nazwa : "").filter(Boolean).join(" · ")}</span></div>
       <div class="grid wynik">${ostatnie.map((id, i) => `<div class="obrot" style="--i:${i}">${htmlKarty(karta(id))}<div class="tyl">DG</div></div>`).join("")}</div>`;
   },
   kolekcja() {
@@ -69,7 +69,11 @@ const WIDOKI = {
   konto() {
     return `<h1>Konto GD</h1><p class="dim">Wystarczy nick. Nigdy nie podawaj tu hasła. Nick i statystyki zostają tylko w Twojej przeglądarce.</p>
       <div class="box rzad"><input id="nick" placeholder="Twój nick w GD" value="${esc(S.nick)}" maxlength="20"><button class="go" id="polacz">Pobierz statystyki</button><span id="status" class="dim" aria-live="polite"></span></div>
-      <h2>Statystyki</h2><p class="dim">Jeśli pobieranie nie działa, wpisz je ręcznie.</p>
+      <h2>Ile wbiłem w GD</h2><div class="box">${STATY.filter(s => s[2] === "klasyczne" && s[0] !== "stars").map(([k, opis]) => {
+        const ma = Number(S.staty[k]) || 0, m = CONFIG.maks[k];
+        return `<div class="rzad"><span style="flex:1">${opis}</span><b id="ile-${k}">${ma}/${m ?? "?"}</b></div><div class="bar"><i id="pas-${k}" style="width:${m ? Math.min(100, ma / m * 100) : 0}%"></i></div>`;
+      }).join("")}</div>
+      <h2>Wpisz ręcznie</h2><p class="dim">Jeśli pobieranie nie działa.</p>
       <div class="grid">${STATY.map(([k, opis]) => `<label class="dim">${opis}<br><input type="number" min="0" data-stat="${k}" value="${S.staty[k] ?? ""}" style="width:100%"></label>`).join("")}</div>`;
   },
 };
@@ -94,7 +98,7 @@ app.addEventListener("click", async e => {
     if (!p.isConnected || typ !== przed) return; // gracz przeszedł gdzie indziej
     S[waluta()] -= CONFIG.paczka.cena;
     ostatnie = Array.from({ length: CONFIG.paczka.kart }, () => losuj(typ));
-    ostatnie.forEach(id => { S.karty[id] = (S.karty[id] || 0) + 1; if (karta(id).r <= 3) licz("rzadkie"); });
+    ostatnie.forEach(id => { S.karty[id] = (S.karty[id] || 0) + 1; if (karta(id).r >= 4) licz("rzadkie"); }); // Harder i wyżej
     licz("paczki");
   } else if (d.sprzedaj) {
     if (S.karty[d.sprzedaj] > 1) { S.karty[d.sprzedaj]--; S[waluta()] += karta(d.sprzedaj).rz.sprzedaz; licz("sprzedane"); }
@@ -119,7 +123,11 @@ app.addEventListener("click", async e => {
 });
 app.addEventListener("change", e => {
   const k = e.target.dataset.stat;
-  if (k) { S.staty[k] = Math.max(0, Number(e.target.value) || 0); S.staty.stars ??= 0; zapisz(); }
+  if (k) { S.staty[k] = Math.max(0, Number(e.target.value) || 0); S.staty.stars ??= 0; zapisz();
+    const el = document.getElementById("ile-" + k), m = CONFIG.maks[k];
+    if (el) el.textContent = `${S.staty[k]}/${m ?? "?"}`;
+    if (el && m) document.getElementById("pas-" + k).style.width = Math.min(100, S.staty[k] / m * 100) + "%";
+  }
 });
 addEventListener("hashchange", pokaz);
 pokaz();

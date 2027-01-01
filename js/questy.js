@@ -16,8 +16,8 @@ window.DZIENNE = [
   ["d1", "Zadaj 1000 obrażeń", "obrazenia", 1000, "gwiazdki", 60],
   ["d5", "Zadaj 5000 obrażeń", "obrazenia", 5000, "gwiazdki", 150],
   ["z3", "Zmień kartę w walce 3 razy", "zmiany", 3, "gwiazdki", 40],
-  ["r1", "Wylosuj kartę Rzadką lub lepszą", "rzadkie", 1, "moonsy", 40],
-  ["r3", "Wylosuj 3 karty Rzadkie lub lepsze", "rzadkie", 3, "gwiazdki", 120],
+  ["r1", "Wylosuj kartę Harder lub trudniejszą", "rzadkie", 1, "moonsy", 40],
+  ["r3", "Wylosuj 3 karty Harder lub trudniejsze", "rzadkie", 3, "gwiazdki", 120],
   ["x1", "Sprzedaj 1 duplikat", "sprzedane", 1, "gwiazdki", 30],
   ["x5", "Sprzedaj 5 duplikatów", "sprzedane", 5, "moonsy", 60],
 ];

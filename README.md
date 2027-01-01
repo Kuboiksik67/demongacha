@@ -3,14 +3,14 @@
 Gra w otwieranie kart z poziomami Geometry Dash. Fanowski projekt, niezwiązany z RobTop Games.
 
 ## Co działa (wersja 1)
-- paczki i 6 rzadkości, 10 elementów ze specjalnymi mocami
+- paczki i karty od Auto do Extreme Demon (poniżej extreme z data/reczne.js), 10 elementów ze specjalnymi mocami
 - kolekcja i sprzedaż duplikatów
 - walka 3 na 3 przeciwko botowi
 - 20 questów dziennych i questy ze statystyk konta GD
 - codzienna synchronizacja listy extremów z AREDL, klasycznych i platformerów (GitHub Actions)
 
 ## Do zrobienia
-- karty ze zwykłych (nie extreme) poziomów
+- pełne listy poziomów poniżej extreme i liczby do liczników
 - walka z innymi graczami i zapis na serwerze (potrzebny backend)
 - potwierdzanie, że konto GD należy do gracza
 

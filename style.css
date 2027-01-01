@@ -68,3 +68,9 @@ button.go{background:linear-gradient(90deg,#ffd23f,#ff7a59);box-shadow:0 4px 18p
 .arena>b{font-size:34px;color:#ff4d8d;text-shadow:0 0 20px #ff4d8d}
 @media(prefers-reduced-motion:reduce){.tyl,.paczka i,.karta::after{display:none}}
 .grid.wynik{grid-template-columns:repeat(auto-fit,minmax(160px,210px));justify-content:center}
+
+/* kolory trudności */
+.d0{--r:#c9b08a}.d1{--r:#4fc3ff}.d2{--r:#52d96b}.d3{--r:#ffd23f}.d4{--r:#ff9a2e}.d5{--r:#ff6fd8}.d6{--r:#a77bff}.d7{--r:#d04bd0}.d8{--r:#ff5a5a}.d9{--r:#ff2d7a}.d10{--r:#ff1f1f}
+.d6::after,.d7::after,.d8::after,.d9::after,.d10::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff44 50%,transparent 65%);transform:translateX(-120%);animation:blysk 3.2s infinite;pointer-events:none}
+.d10{box-shadow:0 0 24px #ff1f1faa;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 44px #ff1f1f}}
