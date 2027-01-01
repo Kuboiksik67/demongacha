@@ -28,7 +28,7 @@ const WIDOKI = {
     const pusta = !PULA[typ].length;
     return `<h1>Otwórz paczkę</h1>${zwroty ? `<p class="box">Usunięte z listy karty: ${zwroty}. Oddaliśmy walutę.</p>` : ""}${przelacznik()}
       <div class="box rzad"><button class="go" id="otworz" ${pusta || S[waluta()] < CONFIG.paczka.cena ? "disabled" : ""}>Otwórz ${CONFIG.paczka.kart} karty za ${CONFIG.paczka.cena} ${ikona(waluta())}</button>
-      <span class="dim">${pusta ? "Platformery pojawią się po pierwszej synchronizacji listy." : CONFIG.rzadkosci.map(r => `${r.nazwa} ${(r.szansa * 100).toFixed(1)}%`).join(" · ")}</span></div>
+      <span class="dim">${pusta ? "Brak poziomów w tej kategorii." : CONFIG.rzadkosci.map(r => `${r.nazwa} ${(r.szansa * 100).toFixed(1)}%`).join(" · ")}</span></div>
       <div class="grid">${ostatnie.map(id => htmlKarty(karta(id), "", "nowa")).join("")}</div>`;
   },
   kolekcja() {

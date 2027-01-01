@@ -7,10 +7,10 @@ Gra w otwieranie kart z poziomami Geometry Dash. Fanowski projekt, niezwiązany 
 - kolekcja i sprzedaż duplikatów
 - walka 3 na 3 przeciwko botowi
 - 20 questów dziennych i questy ze statystyk konta GD
-- codzienna synchronizacja listy poziomów (GitHub Actions)
+- codzienna synchronizacja listy extremów z AREDL, klasycznych i platformerów (GitHub Actions)
 
 ## Do zrobienia
-- platformery (pojawią się po udanej synchronizacji)
+- karty ze zwykłych (nie extreme) poziomów
 - walka z innymi graczami i zapis na serwerze (potrzebny backend)
 - potwierdzanie, że konto GD należy do gracza
 
