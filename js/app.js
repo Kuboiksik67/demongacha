@@ -141,3 +141,6 @@ app.addEventListener("change", e => {
 });
 addEventListener("hashchange", pokaz);
 pokaz();
+
+// przy wejściu na stronę sam odświeża statystyki zapisanego nicku (jeśli przeglądarka na to pozwoli)
+if (S.nick) pobierzProfil(S.nick).then(staty => { S.staty = staty; pokaz(); }).catch(() => {});
