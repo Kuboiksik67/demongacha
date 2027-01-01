@@ -38,13 +38,18 @@ const progi = klucz => {
   return m ? [...CONFIG.progi.filter(p => p < m), m] : CONFIG.progi;
 };
 // statystyki z publicznego profilu (GDBrowser), bez hasła
-async function pobierzProfil(nick) {
-  const res = await fetch("https://gdbrowser.com/api/profile/" + encodeURIComponent(nick));
-  const d = await res.json();
-  if (!res.ok || !d || d === -1 || d.stars === undefined) throw new Error("brak profilu");
+// zamienia odpowiedź GDBrowser na nasze statystyki
+function zProfilu(d) {
+  if (!d || d === -1 || d.stars === undefined) throw new Error("brak profilu");
   const c = d.classicLevelsCompleted || {}, dm = d.classicDemonsCompleted || {}, pd = d.platformerDemonsCompleted || {};
   return { stars: d.stars, moons: d.moons || 0,
     auto: c.auto, easy: c.easy, normal: c.normal, hard: c.hard, harder: c.harder, insane: c.insane,
     easyDemon: dm.easy, mediumDemon: dm.medium, hardDemon: dm.hard, insaneDemon: dm.insane, extremeDemon: dm.extreme,
     platDemons: Object.values(pd).reduce((a, b) => a + (Number(b) || 0), 0) };
+}
+
+async function pobierzProfil(nick) {
+  const res = await fetch("https://gdbrowser.com/api/profile/" + encodeURIComponent(nick));
+  if (!res.ok) throw new Error("brak profilu");
+  return zProfilu(await res.json());
 }

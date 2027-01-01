@@ -69,6 +69,8 @@ const WIDOKI = {
   konto() {
     return `<h1>Konto GD</h1><p class="dim">Wystarczy nick. Nigdy nie podawaj tu hasła. Nick i statystyki zostają tylko w Twojej przeglądarce.</p>
       <div class="box rzad"><input id="nick" placeholder="Twój nick w GD" value="${esc(S.nick)}" maxlength="20"><button class="go" id="polacz">Pobierz statystyki</button><span id="status" class="dim" aria-live="polite"></span></div>
+      <h2>Wklej statystyki</h2><div class="box"><p class="dim">Gdy przycisk nie działa: <a id="link-profil" target="_blank" rel="noopener" href="https://gdbrowser.com/api/profile/${encodeURIComponent(S.nick || "TWÓJ_NICK")}">otwórz swoje dane</a> (najpierw wpisz nick wyżej), zaznacz wszystko, skopiuj i wklej tutaj.</p>
+      <textarea id="wklejka" rows="3" style="width:100%" placeholder='{"username": ...}'></textarea><button id="wklej">Wczytaj</button><p id="status-wklejki" class="dim"></p></div>
       <h2>Ile wbiłem w GD</h2><div class="box">${STATY.filter(s => s[2] === "klasyczne" && s[0] !== "stars").map(([k, opis]) => {
         const ma = Number(S.staty[k]) || 0, m = CONFIG.maks[k];
         return `<div class="rzad"><span style="flex:1">${opis}</span><b id="ile-${k}">${ma}/${m ?? "?"}</b></div><div class="bar"><i id="pas-${k}" style="width:${m ? Math.min(100, ma / m * 100) : 0}%"></i></div>`;
@@ -113,6 +115,10 @@ app.addEventListener("click", async e => {
     const q = DZIENNE.find(x => x[0] === d.dzienny);
     if (!S.odebrane.includes(q[0]) && (S.licz[q[2]] || 0) >= q[3]) { S.odebrane.push(q[0]); S[q[4]] += q[5]; }
   } else if (d.prog) { S[d.w] += Number(d.n); S.progiOdebrane[d.prog] = (S.progiOdebrane[d.prog] || 0) + 1; }
+  else if (b.id === "wklej") {
+    try { S.staty = zProfilu(JSON.parse(document.getElementById("wklejka").value)); }
+    catch { document.getElementById("status-wklejki").textContent = "To nie wygląda na dane profilu. Skopiuj całą stronę."; return; }
+  }
   else if (b.id === "polacz") {
     const nick = document.getElementById("nick").value.trim(); if (!nick) return;
     const status = document.getElementById("status"); status.textContent = "Pobieram...";
@@ -120,6 +126,10 @@ app.addEventListener("click", async e => {
     catch { S.nick = nick; zapisz(); status.textContent = "Nie udało się pobrać. Wpisz statystyki ręcznie."; return; }
   } else return;
   pokaz();
+});
+app.addEventListener("input", e => {
+  if (e.target.id !== "nick") return;
+  document.getElementById("link-profil").href = "https://gdbrowser.com/api/profile/" + encodeURIComponent(e.target.value.trim());
 });
 app.addEventListener("change", e => {
   const k = e.target.dataset.stat;
