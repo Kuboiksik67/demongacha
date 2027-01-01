@@ -5,6 +5,7 @@ on:
   workflow_dispatch:        # albo ręcznie: Actions > Run workflow
 permissions:
   contents: write
+  pages: write
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -12,8 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/sync.py
       - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/poziomy.js
-          git diff --cached --quiet || (git commit -m "Aktualizacja poziomów" && git push)
+          git diff --cached --quiet || (git commit -m "Aktualizacja poziomów" && git push && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds")
